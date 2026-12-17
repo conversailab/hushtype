@@ -141,8 +141,8 @@ def _run_local_screen_ocr() -> str:
         if img is None:
             return ""
         req = vis["VNRecognizeTextRequest"].alloc().init()
-        req.setRecognitionLevel_(1)  # Fast Neural Engine path
-        req.setUsesLanguageCorrection_(False)
+        req.setRecognitionLevel_(0)  # Accurate Neural Engine path
+        req.setUsesLanguageCorrection_(True)
         handler = vis["VNImageRequestHandler"].alloc().initWithCGImage_options_(img, {})
         if not handler.performRequests_error_([req], None):
             return ""
