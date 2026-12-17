@@ -1,0 +1,10 @@
+# Add your project names, people, acronyms, and jargon (one per line).
+# HushType automatically boosts these + terms currently visible on your screen.
+GitHub
+TypeScript
+Kubernetes
+Postgres
+FastAPI
+Next.js
+Parakeet
+PyTorch

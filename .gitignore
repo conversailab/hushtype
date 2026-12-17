@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+models/
+history.db
+history.html
+transcripts.md
+voiceprint.npz
+settings.json
+vocab.txt
+*.wav
+*.onnx
+*.weights
+.DS_Store
