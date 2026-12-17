@@ -1,6 +1,6 @@
 # HushType 🎙️ — 100% Local Whispered-Speech Dictation for macOS
 
-Dictate anywhere on your Apple Silicon Mac by **actually whispering softly** — in open offices, flights, or late at night. **100% local, offline, and free (AGPLv3).** Zero audio leaves your Mac.
+Dictate anywhere on your Apple Silicon Mac by **actually whispering softly** — in open offices, flights, or late at night. **100% local, offline, and free (AGPLv3).** Zero audio leaves your Mac. *(English-only for now · Apple Silicon macOS.)*
 
 **Website & Personal Fine-Tuning Early Access:** **[conversailabs.com/hushtype](https://conversailabs.com/hushtype)** · Built by **[ConversAI Labs](https://conversailabs.com)**
 
