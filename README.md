@@ -18,6 +18,19 @@ Dictate anywhere on your Apple Silicon Mac by **actually whispering softly** —
 
 ---
 
+## How HushType Compares Out of the Box
+
+| Feature | **Handy** (OSS) | **Wispr Flow** ($15/mo) | **HushType** (Free Local App) |
+| --- | --- | --- | --- |
+| **100% Local & Offline** | Yes | No (cloud-only) | **Yes** |
+| **Whisper Acoustic Frontend** (120 Hz HPF + 40x gain) | No | Cloud-only | **Yes (out of the box)** |
+| **Live Screen OCR -> ASR Hotwords** (in RAM, 0 cloud) | No | Cloud AX only | **Yes (Apple Vision, out of the box)** |
+| **Local Voiceprint Speaker Lock** (ignores coworkers/TV) | No | No | **Yes (WeSpeaker ONNX, out of the box)** |
+| **`<2ms` Local Filler + Self-Correction Cleanup** | No | Cloud LLM | **Yes (out of the box)** |
+| **Personal Acoustic Weight Fine-Tuning** | No | No (dictionary only) | **Early Access (`33.3%` -> `15.3%` WER)** |
+
+---
+
 ## Quick Install (Apple Silicon macOS)
 
 ```bash
