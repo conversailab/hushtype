@@ -23,7 +23,7 @@ KNOWN_PHONETIC_FIXES: list[tuple[str, str]] = [
 
 # Common everyday words we never overwrite with fuzzy screen-term matching
 COMMON_ENGLISH_GUARD = {
-    "about", "after", "again", "before", "being", "between", "check", "could",
+    "about", "after", "again", "audit", "before", "being", "between", "check", "could",
     "doing", "every", "first", "found", "going", "great", "having", "house",
     "maybe", "might", "never", "other", "people", "place", "point", "really",
     "right", "should", "since", "small", "sound", "start", "still", "taking",
@@ -65,6 +65,8 @@ def _clean_fillers_and_casing(text: str) -> str:
     2. Fixes stray mid-sentence capitals on common words Parakeet occasionally capitalizes ('Right').
     """
     out = text
+    # Strip ASR hotword hallucination loops (3+ identical consecutive words)
+    out = re.sub(r"\b([A-Za-z]{3,})(?:[\s,]+\1){2,}\b[.!?,]*\s*", "", out, flags=re.IGNORECASE)
     # Standalone fillers: "Uh, ...", ", um, ", " um "
     out = re.sub(r"(?:^|(?<=[\s,]))(?:uh+|um+|erm+|hmm+)[\s,]*(?=\s|$|[.,!?])", " ", out, flags=re.IGNORECASE)
     out = re.sub(r",\s*you\s+know\s*,", ",", out, flags=re.IGNORECASE)
@@ -132,8 +134,7 @@ def clean_transcript(
     for pat, repl in KNOWN_PHONETIC_FIXES:
         out = re.sub(pat, repl, out, flags=re.IGNORECASE)
 
-    # Gather vocab + live screen terms (prefer pre-captured OCR terms for 0ms latency)
-    static_terms = load_static_vocab()
+    # Gather live screen OCR terms ONLY (no static vocab.txt overwriting off-screen words)
     if extra_screen_terms:
         screen_terms = list(extra_screen_terms)
     elif include_screen:
@@ -141,7 +142,7 @@ def clean_transcript(
     else:
         screen_terms = []
     screen_low_set = {t.lower() for t in screen_terms}
-    terms = screen_terms + static_terms
+    terms = screen_terms
 
     # Deduplicate preserving casing
     unique_terms: list[str] = []

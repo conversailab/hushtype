@@ -709,15 +709,15 @@ class WhisperMenuApp(rumps.App):
                 if self.current_model == MODEL_PARAKEET:
                     if self.parakeet is None:
                         self.parakeet = ParakeetEngine(num_threads=4)
-                    # Pass top 35 cleanest live screen OCR terms + vocab.txt into Parakeet beam search
+                    # Pass ONLY live active-screen OCR terms into Parakeet beam search (no static dictionary hijacking)
                     live_hw: list[str] = []
                     seen_hw: set[str] = set()
-                    for term in list(self.cached_screen_terms[:30]) + load_static_vocab()[:20]:
+                    for term in list(self.cached_screen_terms[:35]):
                         low = term.lower()
                         if low not in seen_hw and len(term) >= 3:
                             seen_hw.add(low)
                             live_hw.append(term)
-                    text = self.parakeet.transcribe(audio, sr=SAMPLE_RATE, hotwords=live_hw[:40])
+                    text = self.parakeet.transcribe(audio, sr=SAMPLE_RATE, hotwords=live_hw)
                 else:
                     result = mlx_whisper.transcribe(
                         audio,

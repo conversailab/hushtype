@@ -127,7 +127,7 @@ class ParakeetEngine:
                 max_active_paths=4,
                 bpe_vocab=str(bpe_vocab),
                 modeling_unit="bpe",
-                hotwords_score=2.0,
+                hotwords_score=1.5,
                 model_type="nemo_transducer",
             )
         else:
